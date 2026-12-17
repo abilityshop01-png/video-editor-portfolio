@@ -110,7 +110,7 @@
   margin-bottom: 28px;
 }
 
-.hero-socials {
+.hero-contact-quick {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -121,6 +121,7 @@
 
   a {
     color: var(--muted);
+    text-decoration: none;
 
     &:hover {
       color: var(--accent);

@@ -9,15 +9,11 @@ export const profile = {
   role: 'Video Editor & Visual Storyteller',
   tagline: 'I turn raw footage into stories people actually finish watching.',
   intro:
-    'From recruitment films and brand stories to YouTube videos that keep people watching — I edit with a story-first mindset and a sharp eye for pacing, colour and sound.',
+    'From recruitment films and brand stories to YouTube videos that keep people watching - I edit with a story-first mindset and a sharp eye for pacing, colour and sound.',
   location: 'Available worldwide · Remote friendly',
   email: 'muhammadtalhayousaf19@gmail.com',
+  phone: '+92 313 5656372',
   availability: 'Available for new projects',
-  socials: {
-    youtube: 'https://youtube.com/',
-    instagram: 'https://instagram.com/',
-    linkedin: 'https://linkedin.com/',
-  },
 };
 
 export type Project = {

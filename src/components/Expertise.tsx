@@ -2,7 +2,7 @@ import React from 'react';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import ColorLensIcon from '@mui/icons-material/ColorLens';
 import MovieIcon from '@mui/icons-material/Movie';
-import YouTubeIcon from '@mui/icons-material/YouTube';
+import VideoLibraryIcon from '@mui/icons-material/VideoLibrary';
 import Chip from '@mui/material/Chip';
 import { services, type Service } from '../data';
 import '../assets/styles/Expertise.scss';
@@ -11,7 +11,7 @@ const icons: Record<Service['icon'], React.ReactNode> = {
   film: <MovieIcon fontSize="large" />,
   motion: <AutoAwesomeIcon fontSize="large" />,
   grade: <ColorLensIcon fontSize="large" />,
-  youtube: <YouTubeIcon fontSize="large" />,
+  youtube: <VideoLibraryIcon fontSize="large" />,
 };
 
 function Expertise() {

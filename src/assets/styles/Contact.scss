@@ -23,29 +23,24 @@
   }
 }
 
-.contact-email {
+.contact-email,
+.contact-phone {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin: 22px 0;
-  padding-bottom: 5px;
-  border-bottom: 1px solid var(--accent);
+  gap: 10px;
+  margin: 14px 0 0;
   color: var(--accent);
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: 1.02rem;
+  text-decoration: none;
+
+  svg {
+    color: var(--accent);
+  }
 
   &:hover {
     color: var(--accent-strong);
   }
-}
-
-.contact-socials {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--muted);
 }
 
 .contact-note {

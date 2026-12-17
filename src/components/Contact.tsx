@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import AlternateEmailIcon from '@mui/icons-material/AlternateEmail';
+import PhoneIcon from '@mui/icons-material/Phone';
 import SendIcon from '@mui/icons-material/Send';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -48,11 +49,9 @@ function Contact() {
             <a className="contact-email" href={`mailto:${profile.email}`}>
               <AlternateEmailIcon fontSize="small" /> {profile.email}
             </a>
-            <div className="contact-socials">
-              <a href={profile.socials.youtube} target="_blank" rel="noreferrer">YouTube</a>
-              <a href={profile.socials.instagram} target="_blank" rel="noreferrer">Instagram</a>
-              <a href={profile.socials.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-            </div>
+            <a className="contact-phone" href={`tel:${profile.phone.replace(/\s+/g, '')}`}>
+              <PhoneIcon fontSize="small" /> {profile.phone}
+            </a>
             <p className="contact-note">{profile.location}</p>
           </div>
 

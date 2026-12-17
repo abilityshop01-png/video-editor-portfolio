@@ -59,12 +59,10 @@ function Main() {
             </button>
           </div>
 
-          <div className="hero-socials">
-            <a href={profile.socials.youtube} target="_blank" rel="noreferrer">YouTube</a>
+          <div className="hero-contact-quick">
+            <a href={`mailto:${profile.email}`}>{profile.email}</a>
             <span className="dot-separator" />
-            <a href={profile.socials.instagram} target="_blank" rel="noreferrer">Instagram</a>
-            <span className="dot-separator" />
-            <a href={profile.socials.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href={`tel:${profile.phone.replace(/\s+/g, '')}`}>{profile.phone}</a>
           </div>
         </div>
 
