@@ -2,8 +2,8 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('renders the portfolio hero', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByText(/video editor & visual storyteller/i)).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /view selected work/i })).toBeInTheDocument();
 });

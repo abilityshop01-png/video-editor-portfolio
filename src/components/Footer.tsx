@@ -1,16 +1,27 @@
-import React from "react";
-import GitHubIcon from '@mui/icons-material/GitHub';
+import React from 'react';
+import InstagramIcon from '@mui/icons-material/Instagram';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
-import '../assets/styles/Footer.scss'
+import YouTubeIcon from '@mui/icons-material/YouTube';
+import { profile } from '../data';
+import '../assets/styles/Footer.scss';
 
 function Footer() {
   return (
     <footer>
-      <div>
-        <a href="https://github.com/yujisatojr" target="_blank" rel="noreferrer"><GitHubIcon/></a>
-        <a href="https://www.linkedin.com/in/yujisato/" target="_blank" rel="noreferrer"><LinkedInIcon/></a>
+      <div className="footer-socials">
+        <a href={profile.socials.youtube} target="_blank" rel="noreferrer" aria-label="YouTube">
+          <YouTubeIcon />
+        </a>
+        <a href={profile.socials.instagram} target="_blank" rel="noreferrer" aria-label="Instagram">
+          <InstagramIcon />
+        </a>
+        <a href={profile.socials.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+          <LinkedInIcon />
+        </a>
       </div>
-      <p>A portfolio designed & built by <a href="https://github.com/yujisatojr/react-portfolio-template" target="_blank" rel="noreferrer">Yuji Sato</a> with 💜</p>
+      <p>
+        © {new Date().getFullYear()} {profile.name} · Edited with care in the dark.
+      </p>
     </footer>
   );
 }

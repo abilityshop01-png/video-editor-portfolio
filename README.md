@@ -1,86 +1,70 @@
-# Developer Portfolio Template 🚀
+# Video Editor Portfolio
 
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB) ![Node.js](https://img.shields.io/badge/Node%20js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white) ![npm](https://img.shields.io/badge/npm-CB3837?style=for-the-badge&logo=npm&logoColor=white) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-323330?style=for-the-badge&logo=javascript&logoColor=F7DF1E) ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white) ![Sass](https://img.shields.io/badge/Sass-CC6699?style=for-the-badge&logo=sass&logoColor=white)
+A cinematic, responsive portfolio for a video editor, built from [Yuji Sato's React Portfolio Template](https://github.com/yujisatojr/react-portfolio-template).
 
-## What is this?
+It includes a hero with a playing showreel, an expertise section, an experience timeline, a filterable work gallery with a video lightbox, and a contact form that opens the visitor's email app.
 
-This simple portfolio template is designed to showcase your past projects, career history, skill sets, and more.
+## Run locally
 
-View the [Demo](https://yujisatojr.github.io/react-portfolio-template/).
+```bash
+npm install
+npm start
+```
 
-**This template is free to use, and no attribution is required.** You can fork or download this repository to customize it for your own use. Please don't forget to leave a ⭐ if you like this portfolio!
+Open [http://localhost:3000](http://localhost:3000).
 
-![screenshot](./src/assets//images/screenshot.png)
+Production build:
 
-## Features
+```bash
+npm run build
+```
 
-✅ Open source (free to use, no attribution required)  
-✅ Responsive design & mobile-friendly  
-✅ Supports both dark and light modes  
-✅ Highly customizable multi-component layout  
-✅ Built with modern technologies (React, TypeScript, JavaScript, and SCSS)  
+`homepage` is set to `"."`, so the build can be hosted from any static path (including GitHub Pages subfolders).
 
-## Quick Setup
+## Make it yours
 
-1. Ensure you have [Node.js](https://nodejs.org/) installed. Check your installation by running:
+Almost all editable content lives in **`src/data.ts`**:
 
-    ```bash
-    node -v
-    ```
+- `profile` — name, role, email, location, social links
+- `projects` — the videos in the Work section (title, description, category, video and poster paths)
+- `showreel` — the hero video
+- `services` — the Expertise cards
+- `experience` — the timeline entries
+- `stats` — the numbers strip under the hero
 
-2. In the project directory, install dependencies:
+The name is set to `Talha Yousaf` in `profile.name` / `profile.initials` (`src/data.ts`) and in the `<title>` / OG tags in `public/index.html`. Update the email and social links in `profile` to your real ones.
 
-    ```bash
-    npm install
-    ```
+### Swapping videos
 
-3. Start the development server:
+Videos live in `public/videos/` and their poster images in `public/images/posters/`. Paths in `data.ts` start with `/` because files in `public/` are served from the site root.
 
-    ```bash
-    npm start
-    ```
+To make a poster from a new video with ffmpeg:
 
-4. Open [http://localhost:3000](http://localhost:3000) to view the app in the browser.
+```bash
+ffmpeg -y -ss 3 -i public/videos/my-video.mp4 -frames:v 1 -vf "scale=1280:-2" -q:v 3 public/images/posters/my-video.jpg
+```
 
-5. Customize the template by navigating to the `/src/components` directory. Modify texts, pictures, and other information as needed.
+### Contact form
 
-The page will reload if you make edits, and you will see any lint errors in the console.
+The form validates input and then opens a `mailto:` link using the email in `profile.email`. No API keys or backend required. If you want a true in-page send, wire up EmailJS or your own endpoint in `src/components/Contact.tsx`.
 
-If you are interested in creating a mockup image like the ones from the personal projects section, I recommend [Genmoo](https://gemoo.com/tools/browser-mockup-generator/). This website lets you generate sleek looking browser mockups for free.
+## Structure
 
-## Deployment
-
-You can choose your preferred service (e.g., [Netlify](https://www.netlify.com/), [Render](https://render.com/), [Heroku](https://www.heroku.com/)) for deployment. One of the easiest ways to host this portfolio is using GitHub Pages. Follow the instructions below for a production deploy.
-
-1. **Set Up GitHub Repository**
-
-    Create a new repository on GitHub for your portfolio app.
-
-2. **Configure `package.json`**
-
-    Edit the following properties in your `package.json` file:
-
-    ```json
-    {
-        "homepage": "https://yourusername.github.io/your-repo-name",
-        "scripts": {
-            "predeploy": "npm run build",
-            "deploy": "gh-pages -d build",
-            ...
-        }
-    }
-    ```
-
-    Replace `yourusername` with your GitHub username and `your-repo-name` with the name of your GitHub repository.
-
-3. **Deploy to GitHub Pages**
-
-    Run the following command to deploy your app:
-
-    ```bash
-    npm run deploy
-    ```
-
-4. **Access Your Deployed App**
-
-    After successfully deploying, you can access your app at `https://yourusername.github.io/your-repo-name`.
+```
+src/
+  data.ts                 # all portfolio content
+  App.tsx                 # page sections + dark/light mode
+  index.scss              # global theme / shared styles
+  components/
+    Main.tsx              # hero + showreel + stats
+    Expertise.tsx         # services
+    Timeline.tsx          # experience
+    Project.tsx           # filterable work gallery + video modal
+    Contact.tsx           # contact form
+    Navigation.tsx        # navbar + mobile drawer
+    Footer.tsx
+  assets/styles/          # per-section styles
+public/
+  videos/                 # your MP4 files
+  images/posters/         # generated thumbnails
+```
